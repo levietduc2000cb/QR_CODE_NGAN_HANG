@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js@1.11.2/src/toastify.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js@1.11.2/src/toastify.min.js"></script>
+    <title>Tạo mã QR cho ngân hàng</title>
+</head>
+<body>
+<header class="py-4 px-5 bg-linear-65 from-purple-500 to-pink-500 mb-5 text-white font-extrabold">NGÂN HÀNG QR ✨</header>
+<main class="flex flex-col-reverse mx-3 md:flex-row mb-12 md:mb-0">
+    <div class="flex-1 mt-4 md:mt-0">
+        <form class="max-w-sm mx-auto">
+            <div class="mb-6">
+                <label for="banks" class="block mb-2.5 text-sm font-medium text-heading">Chọn ngân hàng</label>
+                <select id="banks" class="block w-full px-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body">
+                    <option selected value="default">Chọn ngân hàng</option>
+                </select>
+            </div>
+            <div class="mb-6">
+                <label for="account_number" class="block mb-2.5 text-sm font-medium text-heading">Nhập số tài khoản</label>
+                <input  type="text" id="account_number" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="Nhập số tài khoản ngân hàng" required />
+            </div>
+            <div class="mb-6">
+                <label for="amount" class="block mb-2.5 text-sm font-medium text-heading">Nhập số tiền</label>
+                <input type="number" id="amount" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="Nhập số tiền" required />
+            </div>
+            <div class="mb-6">
+                <label for="content" class="block mb-2.5 text-sm font-medium text-heading">Nhập nội dung</label>
+                <input type="text" id="content" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="Nhập nội dung" />
+            </div>
+            <button type="button" id="btn-create-qr" class="w-full hover:bg-blue-700 text-white font-bold py-2 px-4 rounded bg-blue-400 cursor-pointer">Tạo Mã QR Ngân Hàng</button>
+        </form>
+    </div>
+    <div class="flex-1 border-l-2 border-x-gray-200">
+        <div class="w-full h-full flex justify-center items-center flex-col gap-4">
+            <p class="uppercase text-xl font-bold">Tạo & tải QR</p>
+            <div class="max-w-56 max-h-56 w-full h-full p-3 border border-blue-500 border-opacity-25 rounded">
+                <div class="w-full h-full bg-[#fdfdfd]">
+                    <img class="w-full h-full object-contain" id="image_qr" src="./images/qr_not_generation.jpg" alt="qr_code">
+                </div>
+            </div>
+            <a href="#" id="btn-download" class="text-center max-w-56 w-full hover:bg-red-700 text-white font-bold py-2 px-4 rounded bg-red-400 cursor-not-allowed">Tải Xuống</a>
+        </div>
+    </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/fireworks-js@2.x/dist/index.umd.js"></script>
+<script src="./bank.js"></script>
+</body>
+</html>
